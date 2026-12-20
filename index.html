@@ -1,0 +1,105 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Shruti ♥ A little surprise</title>
+<meta property="og:title" content="For Shruti ♥ A little surprise">
+<meta property="og:description" content="Open your card to see what’s baking…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.github.url }}/">
+<meta property="og:image" content="{{ site.github.url }}/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.github.url }}/preview.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Hand;src:url(hand.ttf)}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse,#fff5dd99,transparent 78%),repeating-linear-gradient(90deg,#ce50511c 0 23px,transparent 23px 46px),repeating-linear-gradient(#ce50511c 0 23px,transparent 23px 46px),#ffe9da;color:#583125;font:0 Hand;display:grid;place-items:center;height:100svh}
+main{position:relative;perspective:1700px;width:min(78vw,51svh);aspect-ratio:3/4;container-type:inline-size;transform:translateY(-3svh)}
+#tilt,#book,#lid,.paper,.pop{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.23,.78,.22,1)}
+#tilt{transition-duration:.4s}
+#book{transform:rotate(-4deg);cursor:pointer;touch-action:manipulation}
+.paper,.face{background:#fff7e5;border-radius:1.4%;box-shadow:0 3px #ead3b7,0 5px #fff4dc,4px 16px 29px #78391847}
+.paper{background:linear-gradient(#ab693355,#fff6e4 30%,#fffbef)}
+#lid{transform-origin:top;transform:translateZ(5px)}
+.face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.back{transform:rotateX(180deg);background:linear-gradient(#fff9ec 60%,#efd3ac)}
+.open #book{transform:translateY(40%) scale(.84) rotateX(48deg);transform-origin:50% 0}
+#book{transform-origin:50% 0}
+.open #lid{transform:translateZ(2px) rotateX(122deg) scaleY(.65)}
+.pop{transform-origin:bottom;bottom:auto;top:0;height:0;transform:translateZ(1px) rotateX(-179.9deg);transition-duration:.48s}
+.pop img{position:absolute;bottom:0;width:96%;left:2%;height:86cqw;filter:drop-shadow(2px 5px 4px #69320f44)}
+#cat{top:22%;transform:translateZ(2px) rotateX(-179.9deg)}
+#cat img{width:84%;left:8%;height:67cqw}
+.open .pop{transform:rotateX(-78deg);transition:.85s .28s cubic-bezier(.2,.8,.35,1.13)}
+.open #cat{transform:rotateX(-78deg);transition-delay:.47s}
+.note{padding:0 2%;position:absolute;inset:28% 3% 4%;display:grid;align-content:center;text-align:center;font:6cqw/1.22 Hand;border:2px dashed #db887580;border-radius:3cqw}
+strong{color:#b73940;font:7.6cqw/1.45 Hand}
+button{background:#a6303d;color:#fff8e6;border:none;border-radius:40px;font:21px Hand;padding:10px 26px;box-shadow:0 4px #762533,0 9px 16px #83372f33;cursor:pointer;position:absolute;bottom:5svh;transition:.25s}
+button:hover{translate:0 -3px}
+#sound{top:18px;right:18px;bottom:auto;width:46px;height:46px;padding:0;font:24px serif;background:#fff8e7;color:#9c3434;box-shadow:0 3px 9px #79341d33}
+i{position:fixed;pointer-events:none;font:32px serif;color:#c74848;animation:drift 4s ease-in-out infinite alternate}
+@keyframes drift{to{translate:0 -16px;rotate:15deg}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#cat img{clip-path:polygon(0 44%,10% 44%,14% 50%,17% 49%,21% 43%,25% 44%,28% 41%,32% 46%,32% 0,66% 0,66% 52%,71% 49%,76% 52%,79% 56%,83% 52%,100% 56%,100% 100%,0 100%)}
+@media(min-aspect-ratio:3/4){.open #book{transform:translateY(41%) scale(.76) rotateX(48deg)}}
+</style>
+<main><div id="tilt"><div id="book">
+<div class="paper"><div class="note"><strong>To my favorite person, Shruti</strong>You’re the sweetest, warmest, best thing<br>since sliced bread!<br>Thank you for being my favorite loaf.<strong>I loaf you bun-ches! ♥</strong></div></div>
+<div id="lid"><div class="face back"></div><img class="face" src="cover.webp" alt="To Shruti, I loaf you so much more!"></div>
+<div class="pop"><img src="shop.webp" alt="Shruti’s loaf store"></div>
+<div class="pop" id="cat"><img src="cat.webp" alt="A kitten baker with today's special, You and Me"></div>
+</div></div></main>
+<button id="toggle" aria-expanded="false">Open your card ♡</button>
+<button id="sound" aria-label="Sound" aria-pressed="true">♫</button>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let audio, music=true
+function chime(){
+ if(!music||!window.AudioContext)return
+ audio??=new AudioContext()
+ audio.resume()
+ ;[523,659,784,1047,988,784,880,1047].forEach((f,i)=>{
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.18
+ o.frequency.value=f
+ g.gain.setValueAtTime(0,t)
+ g.gain.linearRampToValueAtTime(.055,t+.02)
+ g.gain.exponentialRampToValueAtTime(.0001,t+1.2)
+ o.connect(g).connect(audio.destination)
+ o.start(t);o.stop(t+1.3)
+ })
+}
+sound.onclick=()=>{
+ music=!music
+ sound.textContent=music?'♫':'♩̸'
+ sound.setAttribute('aria-pressed',music)
+ if(music)chime();else audio?.suspend()
+}
+function charm(x,y,i){
+ const el=document.createElement('i')
+ el.textContent=i%2?'♥':'✦'
+ el.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+i+'s;color:'+(i%2?'#d45d5b':'#df9e38')+';font-size:'+(18+i%4*6)+'px'
+ document.body.append(el)
+ return el
+}
+;[[14,17],[22,31],[9,61],[19,80],[79,24],[86,15],[81,71],[91,55]].forEach(([x,y],i)=>charm(innerWidth<800?(x<50?3:93):x,y,i))
+book.onclick=toggle.onclick=()=>{
+ const open=document.body.classList.toggle('open')
+ toggle.textContent=open?'Close card ↺':'Open your card ♡'
+ toggle.setAttribute('aria-expanded',open)
+ document.querySelector('.note').setAttribute('aria-hidden',!open)
+ if(!open)return
+ chime()
+ if(!reduced)for(let i=0;i<36;i++){
+ const e=charm(50,45,i),x=Math.random()*110-55
+ e.style.animation='none';e.style.opacity=0
+ e.animate([{opacity:0},{opacity:1,transform:'translate('+x*.7+'vw,-35vh) rotate(70deg)',offset:.34},{opacity:0,transform:'translate('+x+'vw,50vh) rotate(310deg)'}],{duration:2100+Math.random()*900,delay:500+i*14}).onfinish=()=>e.remove()
+ }
+}
+document.querySelector('.note').setAttribute('aria-hidden',true)
+if(!reduced)onpointermove=e=>tilt.style.transform='rotateY('+(e.clientX/innerWidth-.5)*13+'deg) rotateX('+(0.5-e.clientY/innerHeight)*6+'deg)'
+</script></html>
